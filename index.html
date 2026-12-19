@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mehfil 18+</title>
+<meta name="description" content="Mehfil is an 18+ chat community: open room, members lounge, private messages, photos, voice notes and video calls.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--tx:#1b1d29;--mu:#6b7080;--bd:#e4e6f0;--pk:#ec4899;--bl:#3b82f6;--rd:#e5484d;--me:#eef0ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#12131b;--card:#1c1e2a;--tx:#eceef7;--mu:#9a9fb3;--bd:#2c2f40;--me:#262846;color-scheme:dark}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;color:inherit}
+.fld{font:inherit;width:100%;border:1px solid var(--bd);border-radius:12px;padding:11px 13px;background:var(--bg);color:var(--tx);margin-top:8px}
+#app{height:100%;display:flex;flex-direction:column;max-width:760px;margin:auto;background:var(--bg)}
+.center{margin:auto;padding:18px;width:100%;max-width:420px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;box-shadow:0 8px 30px rgba(120,100,220,.10)}
+.brand{font-size:30px;font-weight:800;background:linear-gradient(90deg,var(--pk),var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.pill18{font-size:11px;font-weight:700;border:1.5px solid var(--rd);color:var(--rd);border-radius:8px;padding:1px 6px;margin-left:6px;vertical-align:middle;-webkit-text-fill-color:var(--rd)}
+p.s{color:var(--mu);margin:6px 0 12px;font-size:15px}
+.cap{font-size:12px;color:var(--mu);margin-top:10px}
+.btn{width:100%;padding:12px;margin-top:10px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--pk),var(--bl))}
+.btn.alt{background:transparent;border:1.5px solid var(--bl);color:var(--bl)}
+.lnk{background:none;color:var(--bl);padding:6px 0;font-size:13px;text-decoration:underline}
+.err{color:var(--rd);font-size:14px;min-height:18px;margin-top:8px}
+.modes{display:flex;gap:6px;margin:10px 0 4px}.modes button{flex:1;padding:8px;background:var(--bg);font-weight:600;font-size:14px}.modes button.on{background:var(--bl);color:#fff}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--bd)}
+header .brand{font-size:22px;flex:1}
+.me{display:flex;align-items:center;gap:8px;font-size:14px}.me button{background:var(--bg);padding:6px 10px;font-size:13px}
+.banner{background:#fff4d6;color:#5b4300;font-size:13px;padding:8px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.banner button{background:#5b4300;color:#fff;padding:4px 10px;font-size:12px}
+#v{flex:1;min-height:0;display:flex;flex-direction:column}
+nav{display:flex;background:var(--card);border-top:1px solid var(--bd)}
+nav button{flex:1;background:none;padding:10px 4px;font-size:12px;color:var(--mu);border-radius:0}
+nav button b{display:block;font-size:20px;font-weight:400}nav button.on{color:var(--bl);font-weight:700}
+.av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--c)}
+.av.sm{width:30px;height:30px;font-size:13px}
+.pills{display:flex;gap:8px;padding:10px 12px 4px}.pill{flex:1;padding:9px 6px;background:var(--card);border:1px solid var(--bd);font-weight:600;font-size:14px}
+.pill.on{background:linear-gradient(90deg,var(--pk),var(--bl));color:#fff;border:0}
+.sub{font-size:12px;color:var(--mu);padding:2px 14px 6px}
+.feed{flex:1;min-height:0;overflow-y:auto;padding:8px 12px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:flex-end;max-width:90%}.row.me{align-self:flex-end;flex-direction:row-reverse}
+.m{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:14px;padding:7px 11px;word-break:break-word;min-width:0}
+.row.me .m{background:var(--me)}
+.n{font-size:12px;font-weight:700;color:var(--c);margin-bottom:2px}.t{white-space:pre-wrap}.t a{color:var(--bl)}
+.tag{font-size:10px;padding:1px 6px;border-radius:8px;background:var(--c);color:#fff;margin-left:5px;font-weight:600}
+.m img{max-width:100%;max-height:300px;border-radius:10px;display:block;margin-top:4px}.m audio{max-width:100%;margin-top:4px}
+.m a.call{display:inline-block;margin-top:4px;padding:8px 12px;border-radius:10px;background:var(--bl);color:#fff;text-decoration:none;font-weight:600}
+.ts{font-size:10px;color:var(--mu);margin-top:2px}
+.act{display:flex;gap:10px;margin-top:2px}.act a{font-size:11px;color:var(--mu);text-decoration:underline;cursor:pointer}.act a.d{color:var(--rd)}
+.comp{display:flex;gap:6px;padding:8px 10px;background:var(--card);border-top:1px solid var(--bd);align-items:center}
+.comp input[type=text]{flex:1;min-width:0;border:1px solid var(--bd);border-radius:20px;padding:10px 14px;font:inherit;background:var(--bg);color:var(--tx)}
+.ic{width:38px;height:38px;background:var(--bg);flex:none;padding:0;font-size:18px}.send{width:42px;height:42px;border-radius:50%;background:linear-gradient(90deg,var(--pk),var(--bl));color:#fff;flex:none;padding:0;font-size:17px}
+.note{font-size:12px;color:var(--rd);text-align:center;padding:2px 12px;min-height:4px}
+.list{flex:1;overflow-y:auto;padding:6px 12px}.hd{padding:12px 14px 4px;font-weight:700}
+.li{display:flex;gap:12px;align-items:center;padding:10px;background:var(--card);border:1px solid var(--bd);border-radius:14px;margin:8px 0;cursor:pointer}
+.li .x{flex:1;min-width:0}.li small{display:block;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li button{padding:7px 11px;font-size:13px;background:var(--bg)}.li button.d{color:var(--rd)}
+.empty{text-align:center;color:var(--mu);padding:30px 12px}
+.dmtop{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--bd)}.dmtop b{flex:1}.dmtop button{background:var(--bg);padding:7px 11px;font-size:13px}
+.srch{margin:8px 12px 0;width:calc(100% - 24px)}
+footer{font-size:11px;color:var(--mu);text-align:center;padding:6px}
+</style>
+</head>
+<body>
+<div id="app"><div class="center"><div class="card"><div class="brand">Mehfil</div><p class="s">Loading…</p></div></div></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInAnonymously,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,query,where,orderBy,limit,onSnapshot,arrayUnion} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getStorage,ref as sref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+import {firebaseConfig} from "./firebase-config.js";
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),st=getStorage(app);
+const D=p=>doc(db,...p.split('/')),C=p=>collection(db,...p.split('/'));
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const inp=(ph,max,type)=>{const i=el('input','fld');i.placeholder=ph;if(max)i.maxLength=max;if(type)i.type=type;return i};
+const PII=/(\d[\s\-.]?){8,}|[\w.]+@[\w.]+\.\w+/,LINK=/https?:\/\/|www\./i,JITSI=/^https:\/\/meet\.jit\.si\/Mehfil[0-9a-f]{16}$/,FB=/^https:\/\/firebasestorage\.googleapis\.com\//;
+const G={f:{c:'#ec4899',l:'Woman ♀'},m:{c:'#3b82f6',l:'Man ♂'},o:{c:'#8b5cf6',l:'Other'},g:{c:'#8d93a6',l:'Guest'},x:{c:'#e8a200',l:'Owner'}};
+const ROOMS={public:{n:'Chaupal',d:'Open square · everyone is welcome'},members:{n:'Dil Se Lounge',d:'Members only · links, photos, voice notes'}};
+const key=p=>p.role==='guest'?'g':p.role==='owner'?'x':(G[p.gender]&&'fmo'.includes(p.gender)?p.gender:'o');
+const colr=p=>G[key(p)].c;
+const pair=(a,b)=>[a,b].sort().join('__');
+const rnd=()=>Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b=>b.toString(16).padStart(2,'0')).join('');
+const age=v=>{const d=new Date(v),n=new Date();let a=n.getFullYear()-d.getFullYear();const m=n.getMonth()-d.getMonth();if(m<0||(m===0&&n.getDate()<d.getDate()))a--;return a};
+let me,prof,admin=false,banned=false,registering=false,subs=[],tab='rooms',room='public',peer=null,last=0,mr=null,notice='';
+const clear=()=>{subs.forEach(f=>{try{f()}catch(e){}});subs=[]};
+const wrap=(...k)=>{const c=el('div','center'),d=el('div','card');d.append(...k);c.append(d);return c};
+const brand=()=>{const b=el('div','brand','Mehfil');b.append(el('span','pill18','18+'));return b};
+const role=()=>admin?'owner':me.isAnonymous?'guest':'member';
+const can=()=>prof.role!=='guest'&&me.emailVerified;
+const fmt=e=>({'auth/email-already-in-use':'This email is already registered. Try Login.','auth/weak-password':'Password must be at least 6 characters.','auth/invalid-email':'Enter a valid email address.','auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'Wrong email or password.','auth/too-many-requests':'Too many attempts. Please wait a few minutes.','permission-denied':'Not allowed. You may be blocked, banned, or need to verify your email.'}[e.code])||e.message||'Something went wrong.';
+
+onAuthStateChanged(auth,u=>{if(registering)return;clear();if(!u)authUI();else start(u)});
+
+async function start(u){
+  me=u;admin=false;
+  try{admin=(await getDoc(D('admins/'+u.uid))).exists()}catch(e){}
+  subs.push(onSnapshot(D('bans/'+u.uid),s=>{banned=s.exists();if(banned){clear();$('#app').replaceChildren(wrap(brand(),el('p','s','The owner has removed your access to Mehfil.')))}},()=>{}));
+  if(u.isAnonymous){let n='';try{n=localStorage.getItem('guestName')||''}catch(e){}if(!n){await signOut(auth);return}prof={name:n,gender:'g',blocked:[]}}
+  else{const s=await getDoc(D('users/'+u.uid));if(!s.exists()){notice='Profile not found. Please register again.';await signOut(auth);return}prof=s.data()}
+  prof.role=role();if(!banned)chat();
+}
+
+function authUI(){
+  clear();let mode='guest';const box=el('div'),er=el('div','err');
+  const nm=inp('Nickname',20),em=inp('Email',80,'email'),pw=inp('Password (6+ characters)',60,'password'),dob=inp('',0,'date'),sel=el('select','fld');
+  [['f','Woman 💗'],['m','Man 💙'],['o','Other 💜']].forEach(([v,l])=>{const o=el('option',0,l);o.value=v;sel.append(o)});
+  const names=()=>{const n=nm.value.trim();if(n.length<2)return 'Enter a nickname (2+ letters).';if(PII.test(n)||LINK.test(n))return 'Nickname cannot contain numbers, emails or links.'};
+  const adult=()=>(!dob.value||!(age(dob.value)>=18))?'Mehfil is strictly for people aged 18 and above.':null;
+  const draw=()=>{
+    er.textContent=notice;notice='';
+    const tabs=el('div','modes');[['guest','Guest'],['login','Login'],['register','Register']].forEach(([k,l])=>{const b=el('button',k===mode?'on':'',l);b.onclick=()=>{mode=k;draw()};tabs.append(b)});
+    const k=[tabs];
+    if(mode==='guest')k.push(el('p','s','Chat in Chaupal right away. No email needed. Photos, private messages and video calls need a free account.'),nm,el('div','cap','Date of birth (not saved, only checks 18+)'),dob);
+    if(mode==='login')k.push(em,pw);
+    if(mode==='register')k.push(nm,em,pw,el('div','cap','Your gender (colors your profile: women pink, men blue)'),sel,el('div','cap','Date of birth (not saved, only checks 18+)'),dob);
+    const go=el('button','btn',mode==='guest'?'Enter as Guest':mode==='login'?'Login':'Create account');
+    go.onclick=async()=>{
+      er.textContent='';go.disabled=true;
+      try{
+        if(mode==='guest'){const e=names()||adult();if(e){er.textContent=e;return}try{localStorage.setItem('guestName',nm.value.trim())}catch(x){}await signInAnonymously(auth)}
+        else if(mode==='login'){await signInWithEmailAndPassword(auth,em.value.trim(),pw.value)}
+        else{const e=names()||adult();if(e){er.textContent=e;return}
+          registering=true;
+          const c=await createUserWithEmailAndPassword(auth,em.value.trim(),pw.value);
+          await setDoc(D('users/'+c.user.uid),{name:nm.value.trim(),gender:sel.value,blocked:[],ageOk:true,createdAt:Date.now()});
+          try{await sendEmailVerification(c.user)}catch(x){}
+          registering=false;start(c.user)}
+      }catch(e){registering=false;er.textContent=fmt(e)}finally{go.disabled=false}
+    };
+    k.push(go);
+    if(mode==='login'){const f=el('button','lnk','Forgot password?');f.onclick=async()=>{if(!em.value.trim()){er.textContent='Enter your email first.';return}try{await sendPasswordResetEmail(auth,em.value.trim());er.textContent='Password reset email sent.'}catch(e){er.textContent=fmt(e)}};k.push(f)}
+    k.push(er);box.replaceChildren(...k);
+  };
+  draw();
+  $('#app').replaceChildren(wrap(brand(),el('p','s','A place to meet and chat. Adults only.'),box));
+}
+
+function av(p,sm){const a=el('div','av'+(sm?' sm':''),(p.name||'?').trim().charAt(0).toUpperCase());a.style.background=colr(p);a.style.setProperty('--c',colr(p));return a}
+
+function chat(){
+  const hd=el('header');hd.append(brand());
+  const mm=el('div','me');mm.append(av(prof,true),el('span',0,prof.name));
+  const x=el('button',0,'Exit');x.onclick=()=>signOut(auth);mm.append(x);hd.append(mm);
+  const parts=[hd];
+  if(!me.isAnonymous&&!me.emailVerified){
+    const bn=el('div','banner','Verify your email to unlock the lounge, private messages and photos.');
+    const rf=el('button',0,'I verified');rf.onclick=async()=>{await me.reload();me=auth.currentUser;prof.role=role();chat()};
+    const rs=el('button',0,'Resend');rs.onclick=async()=>{try{await sendEmailVerification(me);rs.textContent='Sent'}catch(e){rs.textContent='Try later'}};
+    bn.append(rf,rs);parts.push(bn);
+  }
+  const nav=el('nav'),v=el('div');v.id='v';
+  const tabs=[['rooms','💬','Rooms'],['inbox','✉️','Inbox'],['people','👥','People']];if(admin)tabs.push(['reports','🚩','Reports']);
+  tabs.forEach(([k,i,t])=>{const b=el('button');b.dataset.k=k;b.append(el('b',0,i),t);b.onclick=()=>{peer=null;go(k)};nav.append(b)});
+  parts.push(v,nav);$('#app').replaceChildren(...parts);go('rooms');
+}
+function go(t){
+  clear();tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===(t==='dm'?'inbox':t)));
+  const v=$('#v');v.replaceChildren();
+  ({rooms:vRooms,inbox:vInbox,people:vPeople,dm:vDM,reports:vReports})[t](v);
+}
+function lock(v,msg){const d=el('div','empty');d.append(el('div',0,msg||'🔒 Create a free account (and verify your email) to unlock this'));if(prof.role==='guest'){const b=el('button','btn','Register now');b.onclick=()=>signOut(auth);d.append(b)}v.append(d)}
+function openDM(p){peer=p;go('dm')}
+
+function txt(t){const d=el('div','t');t.split(/(https:\/\/[^\s<>"]+)/g).forEach((p,i)=>{if(i%2){const a=el('a',0,p);a.href=p;a.target='_blank';a.rel='noopener noreferrer';d.append(a)}else if(p)d.append(document.createTextNode(p))});return d}
+const post=(path,extra)=>setDoc(D(path+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,6)),{uid:me.uid,name:prof.name,gender:prof.gender||'o',role:prof.role,text:'',ts:Date.now(),...extra});
+async function report(m,where){try{await setDoc(D('reports/'+Date.now()+'-'+Math.random().toString(36).slice(2,6)),{by:me.uid,byName:prof.name,against:m.uid,againstName:m.name,text:(m.text||(m.img?'[photo]':m.voice?'[voice note]':'[video call]')).slice(0,300),where,ts:Date.now()})}catch(e){}}
+
+function bubble(m,o){
+  const mine=m.uid===me.uid,w=el('div','row'+(mine?' me':'')),b=el('div','m');
+  w.append(av(m,true));b.style.setProperty('--c',colr(m));
+  if(o.room){const n=el('div','n',m.name);n.append(el('span','tag',G[key(m)].l));b.append(n)}
+  if(m.text)b.append(txt(m.text));
+  if(m.img&&FB.test(m.img)){const i=el('img');i.loading='lazy';i.alt='Photo';i.referrerPolicy='no-referrer';i.src=m.img;b.append(i)}
+  if(m.voice&&FB.test(m.voice)){const a=el('audio');a.controls=true;a.src=m.voice;b.append(a)}
+  if(m.call&&JITSI.test(m.call)){const a=el('a','call','📹 Join video call');a.href=m.call;a.target='_blank';a.rel='noopener noreferrer';b.append(a)}
+  b.append(el('div','ts',new Date(m.ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})));
+  const a=el('div','act');
+  if(!mine){const r=el('a',0,'Report');r.onclick=()=>{report(m,o.room?'Room':'DM');r.textContent='Reported'};a.append(r)}
+  if(mine||(admin&&o.room)){const x=el('a','d','Delete');x.onclick=()=>deleteDoc(D(o.path+'/'+m.id));a.append(x)}
+  if(admin&&!mine){const bn=el('a','d','Ban user');bn.onclick=()=>{if(bn.dataset.s){setDoc(D('bans/'+m.uid),{at:Date.now()});bn.textContent='Banned'}else{bn.dataset.s=1;bn.textContent='Tap again to confirm'}};a.append(bn)}
+  b.append(a);w.append(b);return w;
+}
+function feed(box,path,o){
+  subs.push(onSnapshot(query(C(path),orderBy('ts','desc'),limit(100)),s=>{
+    const near=box.scrollHeight-box.scrollTop-box.clientHeight<100,bl=prof.blocked||[];
+    box.replaceChildren(...s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>!bl.includes(m.uid)).reverse().map(m=>bubble(m,{...o,path})));
+    if(near)box.scrollTop=box.scrollHeight;
+  },()=>{}));
+}
+
+async function up(path,blob,type){const r=sref(st,path);await uploadBytes(r,blob,{contentType:type});return getDownloadURL(r)}
+async function upImg(file){
+  const bmp=await createImageBitmap(file),s=Math.min(1,1024/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.8));
+  return up('img/'+me.uid+'/'+Date.now()+'.jpg',blob,'image/jpeg');
+}
+async function rec(btn,err,send){
+  if(mr){mr.stop();return}
+  try{
+    const stm=await navigator.mediaDevices.getUserMedia({audio:true});
+    const ch=[];mr=new MediaRecorder(stm,{audioBitsPerSecond:32000});const rc=mr;
+    rc.ondataavailable=e=>ch.push(e.data);
+    const tm=setTimeout(()=>{if(rc.state!=='inactive')rc.stop()},15000);
+    rc.onstop=async()=>{clearTimeout(tm);stm.getTracks().forEach(t=>t.stop());mr=null;btn.textContent='🎤';
+      const type=(rc.mimeType||'audio/webm').split(';')[0],blob=new Blob(ch,{type});
+      if(blob.size>390000){err.textContent='Voice note is too long.';return}
+      try{err.textContent='Sending…';const u=await up('voice/'+me.uid+'/'+Date.now()+(type.includes('mp4')?'.m4a':'.webm'),blob,type);err.textContent='';send({voice:u})}catch(e){err.textContent=fmt(e)}};
+    rc.start();btn.textContent='⏹';err.textContent='Recording… tap ⏹ to send (max 15 seconds)';
+  }catch(e){mr=null;err.textContent='Microphone is not available or is blocked.'}
+}
+function composer(o){
+  const f=el('form','comp'),err=el('div','note');
+  const i=el('input');i.type='text';i.placeholder=o.ph||'Type a message…';i.maxLength=o.max;
+  const sb=el('button','send','➤');sb.type='submit';
+  const send=async(extra,text)=>{if(banned)return;err.textContent='';try{await o.send({text:text||'',...extra})}catch(e){err.textContent=fmt(e)}};
+  f.onsubmit=async e=>{e.preventDefault();const t=i.value.trim();if(!t)return;const bad=o.check&&o.check(t);if(bad){err.textContent=bad;return}i.value='';await send({},t)};
+  f.append(i,sb);
+  if(o.media){
+    const fl=el('input');fl.type='file';fl.accept='image/*';fl.hidden=true;
+    const pic=el('button','ic','📷'),mic=el('button','ic','🎤');pic.type=mic.type='button';
+    pic.onclick=()=>fl.click();
+    fl.onchange=async()=>{const x=fl.files[0];fl.value='';if(!x)return;err.textContent='Uploading photo…';try{const u=await upImg(x);err.textContent='';await send({img:u})}catch(e){err.textContent=fmt(e)}};
+    mic.onclick=()=>rec(mic,err,send);
+    f.prepend(pic,mic,fl);
+    if(o.extra)f.prepend(o.extra(send));
+  }
+  return [f,err];
+}
+
+function vRooms(v){
+  if(prof.role==='guest'&&room==='members')room='public';
+  const pills=el('div','pills'),sub=el('div','sub',ROOMS[room].d);
+  Object.entries(ROOMS).forEach(([k,r])=>{const b=el('button','pill'+(k===room?' on':''),r.n);b.onclick=()=>{if(k==='members'&&!can()){sub.textContent='🔒 Create an account and verify your email to join Dil Se Lounge.';return}room=k;go('rooms')};pills.append(b)});
+  const box=el('div','feed'),guest=prof.role==='guest',media=can();
+  const [f,err]=composer({max:guest?200:500,media,ph:'Say something to '+ROOMS[room].n+'…',
+    check:t=>{if(PII.test(t))return 'Phone numbers and emails are not allowed in rooms. Use private messages instead.';if(guest&&LINK.test(t))return 'Guests cannot post links. Register for full access.';if(guest&&Date.now()-last<5000)return 'Guests can send 1 message every 5 seconds.';last=Date.now();return null},
+    send:p=>post('rooms/'+room+'/msgs',p)});
+  v.append(pills,sub,box,err,f);feed(box,'rooms/'+room+'/msgs',{room:true});
+}
+
+function row(p,subtxt,fn,btn){
+  const r=el('div','li'),x=el('div','x'),n=el('b',0,p.name||'Unknown');n.style.color=colr(p);
+  x.append(n,el('small',0,subtxt));r.append(av(p),x);if(btn)r.append(btn);r.onclick=fn;return r;
+}
+function vInbox(v){
+  if(!can())return lock(v);
+  const list=el('div','list');v.append(el('div','hd','Private chats'),list);
+  subs.push(onSnapshot(query(C('dmmeta'),where('ids','array-contains',me.uid)),s=>{
+    const bl=prof.blocked||[];
+    const rows=s.docs.map(d=>d.data()).sort((a,b)=>b.ts-a.ts).map(m=>{const id=m.ids.find(x=>x!==me.uid);return {id,name:m.names[id],gender:m.genders[id],role:'member',last:m.last}}).filter(r=>!bl.includes(r.id));
+    list.replaceChildren(...(rows.length?rows.map(r=>row(r,r.last,()=>openDM(r))):[el('div','empty','No private chats yet. Find someone in People 👥')]));
+  },()=>{}));
+}
+function vPeople(v){
+  if(!can())return lock(v);
+  const q=inp('Search people…');q.classList.add('srch');const list=el('div','list');let all=[];
+  const draw=()=>{const k=q.value.toLowerCase(),bl=prof.blocked||[];
+    const r=all.filter(u=>u.id!==me.uid&&!bl.includes(u.id)&&(u.name||'').toLowerCase().includes(k));
+    list.replaceChildren(...(r.length?r.map(u=>row(u,G[key(u)].l,()=>openDM(u),el('button',0,'Message'))):[el('div','empty','No one found yet.')]))};
+  q.oninput=draw;v.append(q,list);
+  subs.push(onSnapshot(query(C('users'),limit(200)),s=>{all=s.docs.map(d=>({id:d.id,...d.data(),role:'member'}));draw()},()=>{}));
+}
+function vDM(v){
+  const p=peer,top=el('div','dmtop'),back=el('button',0,'←');back.onclick=()=>{peer=null;go('inbox')};
+  const nm=el('b',0,p.name||'Unknown');nm.style.color=colr(p);
+  const bk=el('button',0,'Block');bk.onclick=async()=>{if(!bk.dataset.s){bk.dataset.s=1;bk.textContent='Tap again to block';return}prof.blocked=[...(prof.blocked||[]),p.id];try{await updateDoc(D('users/'+me.uid),{blocked:arrayUnion(p.id)})}catch(e){}peer=null;go('inbox')};
+  top.append(back,av(p,true),nm,bk);
+  const box=el('div','feed'),path='dms/'+pair(me.uid,p.id)+'/msgs';
+  const [f,err]=composer({max:1000,media:true,ph:'Private message…',
+    extra:send=>{const b=el('button','ic','📹');b.type='button';b.title='Start a video call';b.onclick=()=>{const u='https://meet.jit.si/Mehfil'+rnd();window.open(u,'_blank','noopener,noreferrer');send({call:u},'Video call invitation')};return b},
+    send:async pl=>{
+      await post(path,pl);
+      await setDoc(D('dmmeta/'+pair(me.uid,p.id)),{ids:[me.uid,p.id].sort(),names:{[me.uid]:prof.name,[p.id]:p.name||'User'},genders:{[me.uid]:prof.gender||'o',[p.id]:p.gender||'o'},last:(pl.text||(pl.img?'📷 Photo':pl.voice?'🎤 Voice note':'📹 Video call')).slice(0,60),from:me.uid,ts:Date.now()});
+    }});
+  v.append(top,box,err,f);feed(box,path,{room:false});
+}
+function vReports(v){
+  const list=el('div','list');v.append(el('div','hd','Reports'),list);
+  subs.push(onSnapshot(query(C('reports'),orderBy('ts','desc'),limit(50)),s=>{
+    const rows=s.docs.map(d=>({id:d.id,...d.data()}));
+    list.replaceChildren(...(rows.length?rows.map(r=>{
+      const x=row({name:r.againstName,gender:'o',role:'member'},r.where+' · “'+r.text+'” · reported by '+r.byName,()=>{});
+      const bn=el('button','d','Ban'),dm=el('button',0,'Dismiss');
+      bn.onclick=e=>{e.stopPropagation();setDoc(D('bans/'+r.against),{at:Date.now()});deleteDoc(D('reports/'+r.id))};
+      dm.onclick=e=>{e.stopPropagation();deleteDoc(D('reports/'+r.id))};x.append(bn,dm);return x}):[el('div','empty','No reports. All clear ✅')]));
+  },()=>{}));
+}
+</script>
+</body>
+</html>
